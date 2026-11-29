@@ -1,0 +1,15 @@
+{
+ "number": "13",
+ "slot": "Mon",
+ "due": "2026-11-30T10:00:00+05:30",
+ "format": "carousel",
+ "slides": 9,
+ "topic": "Character.AI user chats in a bankruptcy auction",
+ "topic_type": "consumer privacy / AI",
+ "hook_style": "attributed fact + open question",
+ "score": 24,
+ "status": "built",
+ "doc_title": "Chats up for auction",
+ "buffer_post_id": null,
+ "asset_base": null
+}
