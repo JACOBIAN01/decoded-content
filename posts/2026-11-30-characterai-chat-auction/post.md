@@ -12,13 +12,15 @@ Chats from 21 million US Character.AI accounts are set for auction, state offici
 
 California's Attorney General said on 24 November that the auction is on 1 December. Nothing is approved yet; a sale hearing is reported for 7-8 December.
 
-Today's concept: purpose limitation. Data given for one reason shouldn't get a new use without asking you. Plus metadata, from zero.
+States say the proposed terms would not require the buyer to follow the privacy policy or honour deletion requests.
+
+Today's concept: purpose limitation. Data given for one reason should not get a new use without asking you.
 
 Do you read an app's privacy policy before chatting? Yes or no.
 
 Sources: California Attorney General (24 Nov 2026); Gizmodo; PPC Land.
 
-Decoded #13 · Follow for a new story, decoded from zero.
+Decoded #13 · Follow for the next story.
 
 #AI #Privacy #Students
 
@@ -29,7 +31,7 @@ One more detail: the court has appointed an independent privacy reviewer (a "con
 1. Metadata. 2. Purpose limitation.
 
 ## Brief applied
-Serious, factual tone with no analogies (Subhadeep, 30 Nov, replaces the analogy step of the learning ladder): news, documented facts at stake (slide 4), real system, named concept with its limit in this case, worked example, do today + defence, What you learned; terms defined where first used; app named on the attributed cover; title "Chats up for auction" (20 chars), top 200 px empty; caption line 1 = cover hook, line 2 = date and attribution, "Today's concept", under 120 words; one-minute action; short habit question; comment has an extra sourced fact plus a question, no link. Different topic and story type from #12. No GitHub, demo, blog or video.
+Serious, factual tone with no analogies (Subhadeep, 30 Nov, replaces the analogy step of the learning ladder): news, documented facts at stake (slide 4), real system, named concept with its limit in this case, worked example, do today + defence, What you learned; terms defined where first used; app named on the attributed cover; title "Chats up for auction" (20 chars), top 200 px empty; caption line 1 = cover hook, line 2 = date and attribution, "Today's concept", about 100 words, serious tone; one-minute action; short habit question; comment has an extra sourced fact plus a question, no link. Different topic and story type from #12. No GitHub, demo, blog or video.
 
 ## Checklist (post-selection-rules §7)
 - [x] Story 5, trend 4 (24)

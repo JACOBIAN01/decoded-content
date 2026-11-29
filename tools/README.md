@@ -12,6 +12,8 @@ The producer runs Sun, Tue and Thu at 21:08 IST. Each run builds the **next** po
 - `meta.json`: number, slot, due, topic, topic_type, hook_style, score, status, buffer_post_id, asset_base.
 - Old weeks stay in `weeks/` (history). Do not move them.
 
+- **Tone (30 Nov 2026):** serious and factual, no analogies or "it's like…" comparisons anywhere. Do not use the `analogy` slide type (kept only so old decks still render). Slide 4 = documented facts at stake (`timeline` or `list`); slide 6 = `flow` with `concept` [term, definition] and a `note` on its limit in this case. `tight: true` helps a full `flow` or `card` slide fit; `card` takes `learned` [[term, definition]]. Example: `posts/2026-11-30-characterai-chat-auction/deck.js`.
+
 ## 2. Render
 ```
 NODE_PATH=$(npm root -g) node tools/render.js <outDir> posts/<dir>/deck.js
