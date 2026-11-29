@@ -14,7 +14,7 @@ California's Attorney General said on 24 November that the auction is on 1 Decem
 
 Today's concept: purpose limitation. Data given for one reason shouldn't get a new use without asking you. Plus metadata, from zero.
 
-Have you ever told an AI app something personal? Yes or no.
+Do you read an app's privacy policy before chatting? Yes or no.
 
 Sources: California Attorney General (24 Nov 2026); Gizmodo; PPC Land.
 
@@ -23,7 +23,7 @@ Decoded #13 · Follow for a new story, decoded from zero.
 #AI #Privacy #Students
 
 ## Comment (Subhadeep posts this, within 5 minutes; reply to every reply)
-One more detail: the court has appointed an independent privacy reviewer (a "consumer privacy ombudsman") who is due to report before the sale hearing, according to PPC Land. Do you check what an app can do with your chats before using it? Yes or no.
+One more detail: the court has appointed an independent privacy reviewer (a "consumer privacy ombudsman") who is due to report before the sale hearing, according to PPC Land. Do you read an app's privacy policy before chatting? Yes or no.
 
 ## Concepts taught
 1. Metadata. 2. Purpose limitation.
