@@ -29,14 +29,14 @@ One more detail: the court has appointed an independent privacy reviewer (a "con
 1. Metadata. 2. Purpose limitation.
 
 ## Brief applied
-Learning ladder (analogy on slide 4 only, real system, named concepts, where the analogy breaks, worked example, do today + defence, What you learned); terms defined where first used; app named on the attributed cover; title "Chats up for auction" (20 chars), top 200 px empty; caption line 1 = cover hook, line 2 = date and attribution, "Today's concept", under 120 words; one-minute action; short habit question; comment has an extra sourced fact plus a question, no link. Different topic and story type from #12. No GitHub, demo, blog or video.
+Serious, factual tone with no analogies (Subhadeep, 30 Nov, replaces the analogy step of the learning ladder): news, documented facts at stake (slide 4), real system, named concept with its limit in this case, worked example, do today + defence, What you learned; terms defined where first used; app named on the attributed cover; title "Chats up for auction" (20 chars), top 200 px empty; caption line 1 = cover hook, line 2 = date and attribution, "Today's concept", under 120 words; one-minute action; short habit question; comment has an extra sourced fact plus a question, no link. Different topic and story type from #12. No GitHub, demo, blog or video.
 
 ## Checklist (post-selection-rules §7)
 - [x] Story 5, trend 4 (24)
 - [x] Hook, slide 2 stake
 - [x] Primary (California AG) + independent (Gizmodo); hearing date from PPC Land only
 - [x] Explainable 3, Drawable 3
-- [x] Slide 4 only analogy; slides 5-7 real labels; slide 6 concept in bold + analogy-breaks line
+- [x] No analogies; slide 4 documented facts; slides 5-7 real labels; slide 6 concept in bold + its limit in this case
 - [x] Slide 8 do + defend; slide 9 What you learned
 - [x] Slides about 50 words or fewer; all PNGs checked
 - [x] No code, link, GitHub or demo; comment ready

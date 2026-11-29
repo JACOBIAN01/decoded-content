@@ -9,7 +9,7 @@ Disclosure: written by Claude (made by Anthropic). Character.AI is another AI ch
 - No ruling approving the sale found (CellCog, as of 28 Nov; Substack, 29 Nov).
 
 ## Our build
-- Coaching-centre analogy. Riya example: invented person, app, numbers (300 x 20 = 6,000).
+- Riya example: invented person, app, numbers (300 x 20 = 6,000).
 - "Purpose limitation", "data minimisation", "retention limits" are general privacy-engineering concepts we use to teach; no claim that any of them is a ruling or term in this case.
 
 ## Do NOT claim
