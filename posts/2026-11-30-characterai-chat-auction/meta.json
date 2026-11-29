@@ -11,6 +11,6 @@
  "status": "scheduled",
  "doc_title": "Chats up for auction",
  "buffer_post_id": "6b0c4933fdca5b4894df2e0d",
- "asset_base": "https://cdn.jsdelivr.net/gh/JACOBIAN01/decoded-content@6853ac9ae7314141abc6663a2374f86c61ac0246/posts/2026-11-30-characterai-chat-auction/",
- "note": "Built Sun 29 Nov 21:08 IST. Direct jsDelivr fetch blocked by the permission layer; files confirmed at the pinned commit via git, PDF has 9 pages, Buffer accepted the document."
+ "asset_base": "https://cdn.jsdelivr.net/gh/JACOBIAN01/decoded-content@754a9a6bc2b47244fc9d9015732ca466cbb5aa45/posts/2026-11-30-characterai-chat-auction/",
+ "note": "Built Sun 29 Nov 21:08 IST. Direct jsDelivr fetch blocked by the permission layer; files confirmed at the pinned commit via git, PDF has 9 pages, Buffer accepted the document. Revised Mon 30 Nov ~01:10 IST on Subhadeep's feedback (no analogies); Buffer document swapped, schedule unchanged."
 }
