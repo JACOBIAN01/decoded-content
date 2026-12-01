@@ -1,0 +1,15 @@
+{
+ "number": "14",
+ "slot": "Wed",
+ "due": "2026-12-02T10:00:00+05:30",
+ "format": "carousel",
+ "slides": 9,
+ "topic": "WhatsApp order-message SQL injection (CVE-2026-102769)",
+ "topic_type": "security",
+ "hook_style": "attributed fact + open question",
+ "score": 22,
+ "status": "built",
+ "doc_title": "WhatsApp's weak spot",
+ "buffer_post_id": "",
+ "asset_base": ""
+}
