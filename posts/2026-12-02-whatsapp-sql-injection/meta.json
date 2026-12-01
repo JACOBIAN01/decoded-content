@@ -8,8 +8,9 @@
  "topic_type": "security",
  "hook_style": "attributed fact + open question",
  "score": 22,
- "status": "built",
+ "status": "scheduled",
  "doc_title": "WhatsApp's weak spot",
- "buffer_post_id": "",
- "asset_base": ""
+ "buffer_post_id": "6b0eec1469fcab047acd8d81",
+ "asset_base": "https://cdn.jsdelivr.net/gh/JACOBIAN01/decoded-content@1b7011190afccf696ab1064030ebe10b83f27f9a/posts/2026-12-02-whatsapp-sql-injection/",
+ "note": "Built Tue 1 Dec 21:08 IST. Direct jsDelivr fetch check not completed (permission request unanswered); files matched at the pinned commit via GitHub API, PDF has 9 pages, Buffer accepted the document."
 }
