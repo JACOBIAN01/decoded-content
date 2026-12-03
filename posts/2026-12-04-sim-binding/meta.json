@@ -8,6 +8,9 @@
  "topic_type": "telecom rule / identity",
  "hook_style": "attributed fact + open question",
  "score": 24,
- "status": "built",
- "doc_title": "WhatsApp and SIMs"
+ "status": "scheduled",
+ "doc_title": "WhatsApp and SIMs",
+ "buffer_post_id": "6b118ee3f87dc2c470f62596",
+ "asset_base": "https://cdn.jsdelivr.net/gh/JACOBIAN01/decoded-content@52bd0f2822e726dd49a4f501e670d3f91101c5ef/posts/2026-12-04-sim-binding/",
+ "note": "Built Thu 3 Dec 21:08 IST. PIB/DoT pages did not open in this run (today's trend scan had read them); wording from Akashvani News plus ThePrint, BusinessToday, Fonearena. jsDelivr fetch check blocked (permission request unanswered); files matched at the pinned commit via GitHub API, PDF has 9 pages, Buffer accepted the document."
 }
