@@ -1,0 +1,13 @@
+{
+ "number": "16",
+ "slot": "Wed",
+ "due": "2026-12-09T10:00:00+05:30",
+ "format": "carousel",
+ "slides": 9,
+ "topic": "Encryption weaknesses (OpenAI/Anthropic) and Chrome's P-256 CA distrust",
+ "topic_type": "cryptography / web trust",
+ "hook_style": "attributed fact + open gap",
+ "score": 23,
+ "status": "built",
+ "doc_title": "Encryption warning"
+}

@@ -1,0 +1,50 @@
+// Decoded #16: encryption weaknesses and Chrome's P-256 CA change. Rendered by tools/render.js.
+// Colour rule: blue = normal path, orange = the change, red = the risk/unknown, green = protection.
+module.exports = {
+  "decoded-16": {
+    num: "16",
+    slides: [
+      { type: "hook", pill: "Joint statement, 5 December",
+        title: "Anthropic and OpenAI say they found weaknesses in encryption that protects the internet.",
+        sub: "They haven't said which." },
+      { type: "big", label: "Why you should care",
+        big: "Your college portal, email and shopping sites all depend on encryption.",
+        body: "Encryption scrambles data so only the intended receiver can read it. The companies say there is no immediate threat to the public." },
+      { type: "timeline", tight: true, label: "What happened", items: [
+        ["While testing", "Researchers at both companies, using unreleased AI models, separately found weaknesses.", "blue"],
+        ["3 December", "Google announces Chrome will stop trusting one type of certificate-signing key.", "orange"],
+        ["5 December", "The joint statement: the weaknesses are in the underlying mathematics.", "red"]],
+        badge: "Documented", src: "OpenAI; Google Chrome Security Team, 2026" },
+      { type: "list", label: "Known and not known", items: [
+        "Said: not an immediate threat to the public.",
+        "Said: NIST's new post-quantum standards (built to resist quantum computers) are not affected.",
+        "Not said: which encryption is weak.",
+        "Not said: how the weaknesses work.",
+        "Google's Chrome post does not mention AI."],
+        badge: "Documented", src: "OpenAI, 5 Dec; Google, 3 Dec 2026" },
+      { type: "flow", tight: true, label: "The real system",
+        steps: [["Root CA", "a certificate authority your browser already trusts", "blue"], ["Intermediate CA", "vouched for by the root; issues website certificates", "blue"], ["Website certificate", "ties a site's name to its public key", "blue"], ["Your browser", "checks each signature before opening the site", "green"]],
+        note: "A signature is a mathematical proof that the holder of a secret key approved something.",
+        badge: "Our build", src: "Simplified chain" },
+      { type: "flow", tight: true, label: "What Chrome is changing",
+        steps: [["CA key of type ECDSA P-256", "one widely used signing method", "orange"], ["From 15 March 2027", "Chrome plans to stop trusting such CA keys", "orange"], ["Site still chained to one", "Chrome shows a full-page warning", "red"]],
+        concept: ["certificate chain", "linked signatures from a trusted root down to a website."],
+        note: "Limit: a valid chain identifies the site. It does not show the site is honest. Google has not said P-256 is broken.",
+        badge: "Documented", src: "Google Chrome Security Team, 3 Dec 2026" },
+      { type: "timeline", tight: true, label: "Worked example (illustration)", items: [
+        ["Today", "college.example has a certificate signed by a P-256 CA. It opens normally.", "blue"],
+        ["Before 15 March", "Its admin gets a replacement from a CA that uses a different key type.", "green"],
+        ["If not replaced", "From 15 March 2027, Chrome shows students a full-page warning.", "red"],
+        ["Scale", "About a quarter of live certificates relied on affected CAs. Over 99% of those expire before March.", "orange"]],
+        badge: "Our build", src: "Invented site. Scale: Google estimate via SecurityWeek, 2 Dec" },
+      { type: "big", label: "Try this (one minute)",
+        big: "In Chrome on a laptop, open a site's certificate and see who issued it.",
+        body: "Click the icon left of the address, then “Connection is secure”, then the certificate. How engineers defend: swap keys and certificates early." },
+      { type: "card", tight: true, big: "Your browser trusts a site through a chain of signatures.",
+        chain: [["Root CA", "blue"], ["Intermediate", "blue"], ["Website", "blue"], ["Browser", "green"]],
+        learned: [["Certificate chain", "signatures linking a site to a trusted root."], ["Crypto agility", "being able to swap encryption methods quickly."]],
+        question: "Have you ever opened a website's certificate? Yes or no.",
+        next: "Next · A new story, decoded" },
+    ],
+  },
+};
