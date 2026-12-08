@@ -8,6 +8,9 @@
  "topic_type": "cryptography / web trust",
  "hook_style": "attributed fact + open gap",
  "score": 23,
- "status": "built",
- "doc_title": "Encryption warning"
+ "status": "scheduled",
+ "doc_title": "Encryption warning",
+ "buffer_post_id": "6b18264113bd728cbdafa752",
+ "asset_base": "https://cdn.jsdelivr.net/gh/JACOBIAN01/decoded-content@c3addc4e61153f36b0413dcc7fd3d9489e026646/posts/2026-12-09-encryption-weaknesses/",
+ "note": "Built Tue 8 Dec. #16 was planned for Mon 7 Dec; that slot was missed, so it runs Wed 9. jsDelivr fetch check blocked (permission request unanswered) and Buffer upload_asset refused (extra permission needed); scheduled with a direct document URL, files matched at the pinned commit."
 }
