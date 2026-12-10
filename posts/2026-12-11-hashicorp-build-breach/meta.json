@@ -8,8 +8,9 @@
  "topic_type": "software supply chain / DevOps",
  "hook_style": "attributed fact + open question",
  "score": 24,
- "status": "built",
+ "status": "scheduled",
  "doc_title": "HashiCorp breach",
- "buffer_post_id": null,
- "asset_base": null
+ "buffer_post_id": "6b1ac9623d1ab2ccc371a3ff",
+ "asset_base": "https://cdn.jsdelivr.net/gh/JACOBIAN01/decoded-content@31f98ea13bab807b5db25d18859af8fae5604dc3/posts/2026-12-11-hashicorp-build-breach/",
+ "note": "Built Thu 10 Dec. HashiCorp bulletin and Aikido post could not be opened (fetch permission unanswered); facts attributed via The Register, BleepingComputer, Infosecurity, Orca, SecNews. jsDelivr fetch check blocked and Buffer upload_asset refused; scheduled with direct document URL, files match the pinned commit."
 }
