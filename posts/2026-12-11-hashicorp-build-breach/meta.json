@@ -1,0 +1,15 @@
+{
+ "number": "17",
+ "slot": "Fri",
+ "due": "2026-12-11T10:00:00+05:30",
+ "format": "carousel",
+ "slides": 9,
+ "topic": "HashiCorp CI/CD breach: bot accounts, build pipeline secrets, code signing (researchers' report 7 Dec; HCSEC-2026-64)",
+ "topic_type": "software supply chain / DevOps",
+ "hook_style": "attributed fact + open question",
+ "score": 24,
+ "status": "built",
+ "doc_title": "HashiCorp breach",
+ "buffer_post_id": null,
+ "asset_base": null
+}
