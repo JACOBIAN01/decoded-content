@@ -29,7 +29,7 @@ One more detail: the 12 December release says web use on a computer can continue
 1. SIM binding (and its limit). 2. One-time password (OTP).
 
 ## Brief applied
-Serious tone, no analogies; learning ladder; terms defined on first use; 9 slides, one topic; line 1 of cover and caption says what changes for the reader (this week's experiment), attribution in line 2; app named; title "India's SIM rule" (16); top 200 px empty; "what changed since 4 Dec" on slide 3 and caption line 2; unknown dates stated on slide 4; slide 8 one-minute action; caption under 120 words; India impact as the source states; short habit question; first comment attempted in Buffer. No newer retro contradiction.
+Serious tone, no analogies; learning ladder; terms defined on first use; 9 slides, one topic; line 1 of cover and caption says what changes for the reader (this week's experiment), attribution in line 2; app named; title "India's SIM rule" (16); top 200 px empty; "what changed since 4 Dec" on slide 3 and caption line 2; unknown dates stated on slide 4; slide 8 one-minute action; caption under 120 words; India impact as the source states; short habit question; first comment attempted in Buffer and refused ("LinkedIn first comment requires a paid plan"): post by hand. No newer retro contradiction.
 
 ## Checklist (post-selection-rules §7)
 - [x] Story 5, trend 4

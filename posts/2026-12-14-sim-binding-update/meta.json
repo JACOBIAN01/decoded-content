@@ -8,8 +8,9 @@
  "topic_type": "telecom rule / identity",
  "hook_style": "what changes for the reader + open question",
  "score": 24,
- "status": "built",
+ "status": "scheduled",
  "doc_title": "India's SIM rule",
- "buffer_post_id": null,
- "asset_base": null
+ "buffer_post_id": "6b1ebdb34e5641fbcccf61e3",
+ "asset_base": "https://cdn.jsdelivr.net/gh/JACOBIAN01/decoded-content@e3f9ca42ae71bf36b970bd6f3b50ed942dc7e5ba/posts/2026-12-14-sim-binding-update/",
+ "note": "Built Sun 13 Dec. PIB page not reopened (fetch permission unanswered); read by today's retro run, main claim confirmed by Reuters. WebFetch link check blocked; Buffer downloaded the PDF (309433 bytes, 9 pages). First comment refused: paid plan required."
 }
