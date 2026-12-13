@@ -1,0 +1,50 @@
+// Decoded #18: SIM binding update (PIB release, 12 Dec 2026). Rendered by tools/render.js.
+// Stand-alone part 2 of #15. Colour rule: blue = normal path, orange = the rule/change, red = the gap, green = protection.
+module.exports = {
+  "decoded-18": {
+    num: "18",
+    slides: [
+      { type: "hook", pill: "India's new date: 1 January",
+        title: "Your WhatsApp will have to find your number's SIM.",
+        sub: "India's 12 December rule. What if the SIM isn't there?" },
+      { type: "big", label: "Why you should care",
+        big: "The rule covers accounts you already have, not only new ones.",
+        body: "A SIM is the card, or built-in eSIM, that connects your phone number to a mobile network. Messaging apps will have to check for it." },
+      { type: "timeline", tight: true, label: "What changed since our 4 Dec post", items: [
+        ["28 Nov 2025", "India's telecom department first orders messaging apps to link accounts to the SIM.", "blue"],
+        ["10 Dec 2026", "Reported: the hard cut-off for existing users, in our 4 Dec post, becomes step-by-step.", "green"],
+        ["12 Dec 2026", "The government sets 1 January 2027 for new accounts, and checks for existing ones.", "orange"]],
+        badge: "Documented", src: "PIB release, 12 Dec; BusinessToday; Reuters" },
+      { type: "list", label: "What the 12 December release says", items: [
+        "From 1 January 2027, new accounts are created only with SIM binding.",
+        "Accounts existing on 31 December get an automatic SIM check, in ordinary cases.",
+        "If it keeps failing: limits in phases, then logout. You can log in again after meeting the rules.",
+        "Not stated: any date for limits or logout."],
+        badge: "Documented", src: "Press Information Bureau (PIB), 12 Dec 2026" },
+      { type: "flow", tight: true, label: "The real system",
+        steps: [["SIM or eSIM", "holds your mobile subscription, inside the phone", "blue"], ["Messaging app", "must check for the SIM of your registered number", "orange"], ["Account on the app's servers", "your number and your logins", "blue"], ["Computer (web) login", "linked to the SIM phone; the computer needs no SIM", "green"]],
+        note: "The app shows prompts if it finds no SIM, a different SIM, or needs help with two SIMs.",
+        badge: "Our build", src: "Simplified parts. Not WhatsApp's internal design" },
+      { type: "flow", tight: true, label: "The gap the rule targets",
+        steps: [["One-time password (OTP) at sign-up", "a code by SMS proves you had the number then", "blue"], ["SIM removed later", "the account can keep running", "red"], ["SIM check", "the app looks for that SIM again", "green"]],
+        concept: ["SIM binding", "linking an account to its number's SIM, and checking that the SIM is there."],
+        note: "Limit: it shows the SIM is present. It does not show who is holding the phone.",
+        badge: "Our build", src: "Our explanation of the concept and its limit" },
+      { type: "timeline", tight: true, label: "Worked example (illustration)", items: [
+        ["Setup", "Asha's phone has 2 SIMs. Her WhatsApp number is on SIM 1.", "blue"],
+        ["SIM 1 in the phone", "The app finds it. Her account is bound, usually with no action.", "green"],
+        ["SIM 1 moved out", "The app can't find it and prompts her.", "orange"],
+        ["Still missing", "After help and enough chance to fix it: limits, then logout.", "red"],
+        ["SIM 1 back", "She meets the rule and can log in again.", "green"]],
+        badge: "Our build", src: "Invented user. No dates for these steps are published" },
+      { type: "big", label: "Do this today (one minute)",
+        big: "In WhatsApp Settings, check your number. Is its SIM in this phone?",
+        body: "How engineers defend: don't rely on a one-time code alone. Bind the account to the SIM, and link computer logins to that phone." },
+      { type: "card", tight: true, big: "An OTP checks your number once. SIM binding checks the SIM is still there.",
+        chain: [["SIM", "blue"], ["Phone app", "orange"], ["Account", "blue"], ["Web login", "green"]],
+        learned: [["SIM binding", "an account linked to its number's SIM, and checked."], ["OTP", "a one-time code showing you had the number then."]],
+        question: "Which phone holds your WhatsApp number's SIM: the one you chat on, or another?",
+        next: "Next · A new story, decoded" },
+    ],
+  },
+};

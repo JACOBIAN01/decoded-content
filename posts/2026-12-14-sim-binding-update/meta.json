@@ -1,0 +1,15 @@
+{
+ "number": "18",
+ "slot": "Mon",
+ "due": "2026-12-14T10:00:00+05:30",
+ "format": "carousel",
+ "slides": 9,
+ "topic": "India's SIM-binding update: 1 January 2027 for new accounts, automatic check for existing ones",
+ "topic_type": "telecom rule / identity",
+ "hook_style": "what changes for the reader + open question",
+ "score": 24,
+ "status": "built",
+ "doc_title": "India's SIM rule",
+ "buffer_post_id": null,
+ "asset_base": null
+}
