@@ -11,7 +11,7 @@ Built Tue 15 Dec 2026 for Wed 16 Dec, 10:00 IST. Archive post A1 (Tue carousel),
 
 ## Our build
 - Slide 6 limit ("closeness predicts interest; it does not judge truth") is our explanation.
-- Slide 7 worked example: invented 2-number vectors. Member (0.8, 0.6); Post A (0.9, 0.4): dot 0.96 / (1 x 0.985) = 0.975 -> 0.98; Post B (0.1, 0.99): dot 0.674 / (1 x 0.995) = 0.677 -> 0.68. Labelled illustration.
+- Slide 7 worked example: invented 2-number vectors. Member (0.8, 0.6); Post A (0.9, 0.4): dot 0.96 / (1 x 0.98489) = 0.9747 -> 0.97; Post B (0.1, 0.99): dot 0.674 / (1 x 0.995) = 0.677 -> 0.68. Labelled illustration.
 
 ## Do NOT claim
 Any rule or tip that raises your reach; that this is how every post is shown at all times; the 360Brew model is in production; how a particular post (ours included) scored; anything about the engagement lift beyond "substantial improvements" (abstract); that the feed is unfair or biased.

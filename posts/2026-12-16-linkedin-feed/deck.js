@@ -15,10 +15,10 @@ module.exports = {
         ["12 Mar 2026", "LinkedIn's engineering post: one LLM-based system for retrieval, and a new model for ranking.", "orange"],
         ["Scale", "More than 1.3 billion members, as reported.", "blue"]],
         badge: "Documented", src: "LinkedIn engineering post (12 Mar 2026), via VentureBeat and PPC Land" },
-      { type: "list", label: "What is documented, and what is not", items: [
-        "A LinkedIn paper (Oct 2025) describes Meta's LLaMA 3 model turned into embeddings for members and posts.",
-        "It retrieves about 2,000 candidate posts from hundreds of millions.",
-        "Not published here: how any one post is scored, or any rule to gain reach."],
+      { type: "timeline", tight: true, label: "What is documented, and what is not", items: [
+        ["Documented", "A LinkedIn paper (Oct 2025) describes Meta's LLaMA 3 model turned into embeddings for members and posts.", "blue"],
+        ["Documented", "It retrieves about 2,000 candidate posts from hundreds of millions.", "blue"],
+        ["Not published here", "How any one post is scored, or any rule to gain reach.", "red"]],
         badge: "Documented", src: "arXiv 2510.14223 (LinkedIn authors), abstract" },
       { type: "flow", tight: true, label: "The real system: two stages",
         steps: [["Retrieval", "narrows hundreds of millions of posts to a few thousand candidates", "orange"], ["Ranking", "orders those candidates for you, using your past activity", "orange"], ["Your feed", "the posts you see, in that order", "blue"]],
@@ -31,7 +31,7 @@ module.exports = {
         badge: "Documented", src: "LinkedIn paper; limit is our explanation" },
       { type: "list", tight: true, label: "Worked example (illustration, invented numbers)", items: [
         "A member's embedding: (0.8, 0.6). Real ones have thousands of numbers.",
-        "Post A, about coding: (0.9, 0.4). Cosine similarity: 0.98.",
+        "Post A, about coding: (0.9, 0.4). Cosine similarity: 0.97.",
         "Post B, about cooking: (0.1, 0.99). Cosine similarity: 0.68.",
         "Post A is a closer match, so it is more likely to reach the ranking stage."],
         badge: "Our build", src: "Invented numbers to show the arithmetic" },
