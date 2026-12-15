@@ -1,47 +1,41 @@
 # Decoded: content workspace
 
-Production workspace for the *Decoded* LinkedIn series: short "how it actually works" PDF carousels on trending tech stories, for students and curious beginners in India.
+Produces and hosts the PDF carousels for the *Decoded* LinkedIn series. The repo is public only so that Buffer can fetch the files through jsDelivr. No caption, slide or comment links to it, and no private notes or metrics go in it.
 
-This repo is **public** (since 14 Nov 2026) for one reason: it also hosts each post's PDF and cover image, which Buffer fetches through jsDelivr. Readers never see it, and no caption, slide or comment links to it. It is the only repo for the series: the old `JACOBIAN01/decoded` repo was deleted on 14 Nov 2026, and there is no blog.
-
-## Where things live
-
-| What | Where |
-|---|---|
-| Rules for choosing every post (hook + trend first) | claude.ai Project "LinkedIn Agent" → `decoded/post-selection-rules.md` |
-| Current plan + log of weeks run | Project → `decoded/content-plan.md` |
-| Reserve posts for quiet news weeks | Project → `decoded/archive.md` (no local copy) |
-| Weekly trend scan (Thursday) | Project → `decoded/trend-log.md` |
-| Sunday slate for the coming Mon/Wed/Fri | Project → `decoded/weekly-slate.md` |
-| Metrics snapshots and retros | Project → `decoded/metrics-log.md` |
-| Each post's research, caption, slides, PDF | This repo → `posts/<YYYY-MM-DD>-<slug>/` |
-| How a post is built and scheduled | This repo → `tools/README.md` (runbook) |
-
-The project docs are the source of truth for plans and logs; this repo holds the produced content and its files.
+Rules, plans, topics and results live in the claude.ai Project "LinkedIn Agent": `decoded/rules.md`, `decoded/state.md`, `decoded/archive.md`, `decoded/results.md`. If anything here differs from `rules.md`, `rules.md` wins.
 
 ## Layout
+- `posts/<YYYY-MM-DD>-<slug>/`: one folder per post, named for its posting day. Holds `research.md`, `post.md`, `deck.js`, `meta.json`, `decoded-NN.pdf` and `decoded-NN-cover.png`. Tested posts also keep their script and raw output.
+- `reserve/<slug>/`: finished, reviewed decks without a number.
+- `weeks/`: the first two weeks, in the old format. History only.
+- `tools/render.js`: turns a `deck.js` into PNGs and a PDF.
 
-Weeks 1 and 2 (old format, with videos and demos) stay in `weeks/` as history. From Week 3 each post gets its own folder, named for the day it goes out:
-
+## Render
+Needs Node 18+ and Playwright (Chromium).
 ```
-posts/2026-11-13-<slug>/
-  research.md          # sources; every claim tagged Documented or Our build
-  post.md              # 5 hooks (best marked), caption, comment for Subhadeep, checklist
-  deck.js              # 9-slide carousel (slide 7 = worked example, no code)
-  decoded-NN.pdf       # the carousel Buffer posts (served by jsDelivr)
-  decoded-NN-cover.png # slide 1, used as the document thumbnail
-  meta.json            # due date, Buffer post id, status, topic type, hook style
+NODE_PATH=$(npm root -g) node tools/render.js <outDir> <path/to/deck.js>
 ```
+Look at every PNG before publishing.
 
-File links are pinned to a commit:
-`https://cdn.jsdelivr.net/gh/JACOBIAN01/decoded-content@<commit>/posts/<YYYY-MM-DD>-<slug>/<file>`
+## Slide types
+| Type | Fields | Note |
+|---|---|---|
+| `hook` | pill, kicker, title, sub | Slide 1. Header is hidden; top 200 px stays empty |
+| `big` | label, big, body, chips | |
+| `timeline` | label, items `[[heading, text, color]]` | Also good for "known / not known" |
+| `flow` | label, steps `[[title, sub, color]]`, concept `[term, definition]`, note | |
+| `list` | label, items | Draws a green tick on every item: positives only |
+| `code` | label, code, body | Short code or real output |
+| `paths` | label, source, arrow, center, branches, note | |
+| `toggles` | label, items `[[name, color, good, bad]]`, note | |
+| `split` | label, cols, note | Side-by-side comparison |
+| `worker` | label, big, a, b, boxsub, body | |
+| `card` | big, chain, learned `[[term, definition]]`, question, next | Slide 9 |
 
-## Schedule
+Any slide can add `badge` ("Documented", "Our build" or "Test run"), `src`, and `tight: true` when content is tall. Colors: blue, purple, green, red, orange. `analogy` exists only for old decks.
 
-| When | Posts (10:00 IST) | Topic | Source |
-|---|---|---|---|
-| 2026-W44 | 25, 28, 29 Oct | PHP2Shell | Trending |
-| 2026-W45 | 2, 4, 5 Nov | Binance $6.3B theft | Trending |
-| From 9 Nov | **Mon, Wed, Fri**, PDF carousels only | One topic per post (max 2 on the same topic) | Trending, or a stand-alone post from the Project's `archive.md` on quiet days |
+## Publish
+Commit the PDF and cover, push, then use links pinned to that commit:
+`https://cdn.jsdelivr.net/gh/JACOBIAN01/decoded-content@<commit>/posts/<folder>/<file>`
 
-Scheduled runs (IST): trend scan Thu 7:38 AM, metrics snapshot Thu 8:38 PM, retro and slate Sun 7:37 PM, and the producer Sun/Tue/Thu 9:08 PM, which builds the next post and schedules it in Buffer. No videos, no demos, no blog, no GitHub links in captions.
+LinkedIn covers the top of page 1 with the document title, so keep the title to 20 characters or fewer. Buffer's free plan holds 10 scheduled posts and can't set a first comment.
