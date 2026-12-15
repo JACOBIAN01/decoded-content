@@ -64,6 +64,9 @@ li:before{content:"✓";position:absolute;left:0;color:${C.green};font-weight:80
 .sp{display:flex;gap:24px}.col{flex:1;border:6px solid var(--c);border-radius:32px;padding:28px;background:#fff;display:flex;flex-direction:column;gap:16px}.col i{font-style:normal;font-weight:800;font-size:32px;color:var(--c);text-transform:uppercase}.col h3{font-size:38px;line-height:1.15}.bub{border-radius:24px;padding:14px 22px;font-size:32px;font-weight:700;color:#fff}.col p{font-size:32px;font-weight:700;line-height:1.25}
 .term{background:#15171C;border-radius:28px;overflow:hidden}.term .bar{display:flex;align-items:center;gap:14px;padding:24px 32px;background:#23262E;color:#C9CDD6;font-size:28px;font-weight:600}.term .bar i{width:22px;height:22px;border-radius:50%;background:#5B606B}.term .bar span{margin-left:14px}.term pre{background:none;border:0;border-radius:0;padding:36px 40px;color:#F2F4F8;font-size:32px;line-height:1.5;overflow-wrap:anywhere}.term .cmd{color:#7FB5FF;font-weight:700}.term .ok{color:#7BD88F}.term .err{color:#FF8A7A}.term .dim{color:#A3A9B5}
 .seq{display:block;width:100%;height:auto}
+.read h2{font-family:'Inter Display',Inter;font-size:68px;line-height:1.08;font-weight:700;letter-spacing:-.02em;margin-bottom:40px}.read p{font-size:40px;line-height:1.42;margin-bottom:28px;max-width:900px}.read p:last-child{margin-bottom:0}.read p b{color:#0057D9}
+.toks{display:flex;flex-wrap:wrap;gap:10px}.toks span{font-size:38px;font-weight:700;padding:14px 16px;border-radius:16px;white-space:pre;background:var(--c);color:#fff}
+.bars{display:flex;flex-direction:column;gap:34px}.bars .r b{display:flex;justify-content:space-between;gap:24px;font-size:36px;font-weight:600;margin-bottom:12px}.bars .r b i{font-style:normal;font-weight:800;white-space:nowrap;color:var(--c)}.bars .t{height:44px;border-radius:14px;background:#F0F0F3}.bars .f{height:44px;border-radius:14px;background:var(--c)}
 `;
 
 function badge(sl) {
@@ -97,6 +100,18 @@ function seq(sl) {
   return `<div class="label">${esc(sl.label)}</div><svg class="seq" viewBox="0 0 ${W} ${H}" font-family="Inter,sans-serif">${g}</svg>${sl.note ? `<div class="note">${esc(sl.note)}</div>` : ""}`;
 }
 
+// Read: a short blog page. **word** in a paragraph makes it bold. Optional tokens: real tokenizer pieces.
+function read(sl) {
+  const para = t => `<p>${esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</p>`, pal = ["blue", "purple", "green", "orange"];
+  const toks = sl.tokens ? `<div class="toks">${sl.tokens.map((t, i) => `<span style="--c:${C[pal[i % 4]]}">${esc(t)}</span>`).join("")}</div>` : "";
+  return `${sl.label ? `<div class="label">${esc(sl.label)}</div>` : ""}<div class="read"><h2>${esc(sl.head)}</h2>${sl.paras.map(para).join("")}</div>${toks}${sl.note ? `<div class="note">${esc(sl.note)}</div>` : ""}`;
+}
+// Bars: items [[name, value, shown text, color]], drawn to scale from zero.
+function bars(sl) {
+  const max = Math.max(...sl.items.map(x => x[1]));
+  return `<div class="label">${esc(sl.label)}</div>${sl.head ? `<div class="big" style="font-size:64px">${esc(sl.head)}</div>` : ""}<div class="bars">${sl.items.map(([n, v, t, c]) => `<div class="r" style="--c:${C[c]}"><b><span>${esc(n)}</span><i>${esc(t)}</i></b><div class="t"><div class="f" style="width:${(v / max * 100).toFixed(2)}%"></div></div></div>`).join("")}</div>${sl.note ? `<div class="note">${esc(sl.note)}</div>` : ""}`;
+}
+
 function slide(num, sl, i, n) {
   let m = "";
   switch (sl.type) {
@@ -112,10 +127,12 @@ function slide(num, sl, i, n) {
     case "paths": m = `<div class="label">${esc(sl.label)}</div><div class="pth"><div class="node" style="background:${C[sl.source[2]]}">${esc(sl.source[0])}<small>${esc(sl.source[1])}</small></div><div class="lbl">↓ ${esc(sl.arrow)}</div><div class="node" style="background:${C[sl.center[2]]}">${esc(sl.center[0])}<small>${esc(sl.center[1])}</small></div><div class="fan">${sl.branches.map(([t, u, c]) => `<div class="br" style="--c:${C[c]}"><b>${esc(t)}</b><small>${esc(u)}</small></div>`).join("")}</div></div><div class="note">${esc(sl.note)}</div>`; break;
     case "toggles": m = `<div class="label">${esc(sl.label)}</div><div class="tg">${sl.items.map(([name, c, good, bad]) => `<div class="tcard"><div class="sw off" style="--c:${C[c]}"></div><div><b>${esc(name)}</b><p class="gd">✓ ${esc(good)}</p><p class="bd">✗ ${esc(bad)}</p></div></div>`).join("")}</div><div class="note">${esc(sl.note)}</div>`; break;
     case "split": m = `<div class="label">${esc(sl.label)}</div><div class="sp">${sl.cols.map(c => `<div class="col" style="--c:${C[c.color]}"><i>${esc(c.day)}</i><h3>${esc(c.head)}</h3>${c.bubbles.map(b => `<div class="bub" style="background:${C[c.bcolor]}">${esc(b)}</div>`).join("")}${c.lines.map(([t, k]) => `<p class="${k}">${k === "gd" ? "✓" : "✗"} ${esc(t)}</p>`).join("")}</div>`).join("")}</div><div class="note">${esc(sl.note)}</div>`; break;
+    case "read": m = read(sl); break;
+    case "bars": m = bars(sl); break;
     case "terminal": m = term(sl); break;
     case "sequence": m = seq(sl); break;
     case "list": m = `<div class="label">${esc(sl.label)}</div><ul>${sl.items.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`; break;
-    case "card": m = `<div class="label">Decoder card</div><div class="card"><div class="big" style="font-size:66px">${esc(sl.big)}</div>${sl.chain ? `<div class="chain">${sl.chain.map(([t, c], k) => `${k ? '<span class="ar">→</span>' : ""}<span class="ch" style="background:${C[c]}">${esc(t)}</span>`).join("")}</div>` : ""}${sl.learned ? `<div class="learn"><i>What you learned</i>${sl.learned.map(([t, d]) => `<p><b>${esc(t)}:</b> ${esc(d)}</p>`).join("")}</div>` : ""}<div class="q">${esc(sl.question)}</div><div class="next">${esc(sl.next)} →</div></div>`; break;
+    case "card": m = `<div class="label">${esc(sl.label || "Decoder card")}</div><div class="card"><div class="big" style="font-size:66px">${esc(sl.big)}</div>${sl.chain ? `<div class="chain">${sl.chain.map(([t, c], k) => `${k ? '<span class="ar">→</span>' : ""}<span class="ch" style="background:${C[c]}">${esc(t)}</span>`).join("")}</div>` : ""}${sl.learned ? `<div class="learn"><i>What you learned</i>${sl.learned.map(([t, d]) => `<p><b>${esc(t)}:</b> ${esc(d)}</p>`).join("")}</div>` : ""}<div class="q">${esc(sl.question)}</div><div class="next">${esc(sl.next)} →</div></div>`; break;
   }
   return `<section class="s${i === 0 ? " cover" : ""}${sl.tight ? " tight" : ""}"><div class="top"><span><b>Decoded</b> #${num}</span><span>${i + 1} / ${n}</span></div>
   <div class="main">${m}</div>

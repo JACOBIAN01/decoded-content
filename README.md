@@ -24,6 +24,8 @@ The renderer prints `CHECK LAYOUT` when content is too tall or too wide. Fix tho
 | `big` | label, big, body, chips | |
 | `timeline` | label, items `[[heading, text, color]]` | Also good for "known / not known" |
 | `flow` | label, steps `[[title, sub, color]]`, concept `[term, definition]`, note | |
+| `read` | label, head, paras `[text]`, tokens `[pieces]`, note | The main mini-blog slide. `**word**` makes a word bold blue. `tokens` is for real tokenizer output only |
+| `bars` | label, head, items `[[name, value, shown text, color]]`, note | Numbers drawn to scale from zero |
 | `list` | label, items | Draws a green tick on every item: positives only |
 | `code` | label, code, body | Short code |
 | `terminal` | label, title, lines `[text or [text, kind]]`, note | Real output only. Kinds: `cmd`, `ok`, `err`, `dim`. Up to about 12 short lines |
@@ -32,7 +34,7 @@ The renderer prints `CHECK LAYOUT` when content is too tall or too wide. Fix tho
 | `toggles` | label, items `[[name, color, good, bad]]`, note | |
 | `split` | label, cols, note | Side-by-side comparison |
 | `worker` | label, big, a, b, boxsub, body | |
-| `card` | big, chain, learned `[[term, definition]]`, question, next | Slide 9 |
+| `card` | label, big, chain, learned `[[term, definition]]`, question, next | Last slide. Use `tight: true` |
 
 Any slide can add `badge` ("Documented", "Our build" or "Test run"), `src`, and `tight: true` when content is tall. Colors: blue, purple, green, red, orange. `analogy` exists only for old decks.
 

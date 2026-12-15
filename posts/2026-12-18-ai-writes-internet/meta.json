@@ -1,0 +1,12 @@
+{
+ "number": "20",
+ "slot": "Fri",
+ "due": "2026-12-18T10:00:00+05:30",
+ "format": "carousel",
+ "type": "miniblog",
+ "slides": 8,
+ "topic": "How much text AI generates: 15 days to match the public web, and what that counts",
+ "concept": "tokens; generated vs published",
+ "doc_title": "AI vs the internet",
+ "status": "draft"
+}
