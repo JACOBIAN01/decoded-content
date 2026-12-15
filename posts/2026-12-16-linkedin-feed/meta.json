@@ -1,0 +1,16 @@
+{
+ "number": "19",
+ "slot": "Wed",
+ "due": "2026-12-16T10:00:00+05:30",
+ "format": "carousel",
+ "slides": 9,
+ "topic": "How LinkedIn picks the posts in your feed (archive A1): retrieval and ranking, embeddings",
+ "topic_type": "platform explainer (evergreen)",
+ "hook_style": "what changes for the reader + open question",
+ "score": 17,
+ "status": "built",
+ "doc_title": "How LinkedIn picks",
+ "buffer_post_id": null,
+ "asset_base": null,
+ "note": "Vite (slate #3) dropped: primary advisory unreadable in this run. LinkedIn blog not opened; attributed via VentureBeat and PPC Land."
+}
