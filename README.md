@@ -15,7 +15,7 @@ Needs Node 18+ and Playwright (Chromium).
 ```
 NODE_PATH=$(npm root -g) node tools/render.js <outDir> <path/to/deck.js>
 ```
-Look at every PNG before publishing.
+The renderer prints `CHECK LAYOUT` when content is too tall or too wide. Fix those slides, then look at every PNG: it can't catch everything.
 
 ## Slide types
 | Type | Fields | Note |
@@ -25,7 +25,9 @@ Look at every PNG before publishing.
 | `timeline` | label, items `[[heading, text, color]]` | Also good for "known / not known" |
 | `flow` | label, steps `[[title, sub, color]]`, concept `[term, definition]`, note | |
 | `list` | label, items | Draws a green tick on every item: positives only |
-| `code` | label, code, body | Short code or real output |
+| `code` | label, code, body | Short code |
+| `terminal` | label, title, lines `[text or [text, kind]]`, note | Real output only. Kinds: `cmd`, `ok`, `err`, `dim`. Up to about 12 short lines |
+| `sequence` | label, actors `[[name, color]]`, messages `[[from, to, text, color, dashed]]`, note | Who sends what to whom. 2 or 3 actors, numbered from 0; up to 6 short messages |
 | `paths` | label, source, arrow, center, branches, note | |
 | `toggles` | label, items `[[name, color, good, bad]]`, note | |
 | `split` | label, cols, note | Side-by-side comparison |

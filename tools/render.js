@@ -62,6 +62,8 @@ li:before{content:"✓";position:absolute;left:0;color:${C.green};font-weight:80
 .tg{display:flex;flex-direction:column;gap:28px}.tcard{display:flex;gap:32px;align-items:flex-start;background:#fff;border:6px solid #D2D2D7;border-radius:32px;padding:36px}.tcard b{font-size:44px;display:block;margin-bottom:10px}.tcard p{font-size:32px;line-height:1.3;margin-top:8px;font-weight:600}.gd{color:#1F7A3A}.bd{color:#C2331B}
 .sw{width:150px;height:80px;border-radius:999px;background:#8E8E93;position:relative;flex:none;margin-top:4px}.sw:after{content:"";position:absolute;top:8px;left:8px;width:64px;height:64px;border-radius:50%;background:#fff}
 .sp{display:flex;gap:24px}.col{flex:1;border:6px solid var(--c);border-radius:32px;padding:28px;background:#fff;display:flex;flex-direction:column;gap:16px}.col i{font-style:normal;font-weight:800;font-size:32px;color:var(--c);text-transform:uppercase}.col h3{font-size:38px;line-height:1.15}.bub{border-radius:24px;padding:14px 22px;font-size:32px;font-weight:700;color:#fff}.col p{font-size:32px;font-weight:700;line-height:1.25}
+.term{background:#15171C;border-radius:28px;overflow:hidden}.term .bar{display:flex;align-items:center;gap:14px;padding:24px 32px;background:#23262E;color:#C9CDD6;font-size:28px;font-weight:600}.term .bar i{width:22px;height:22px;border-radius:50%;background:#5B606B}.term .bar span{margin-left:14px}.term pre{background:none;border:0;border-radius:0;padding:36px 40px;color:#F2F4F8;font-size:32px;line-height:1.5;overflow-wrap:anywhere}.term .cmd{color:#7FB5FF;font-weight:700}.term .ok{color:#7BD88F}.term .err{color:#FF8A7A}.term .dim{color:#A3A9B5}
+.seq{display:block;width:100%;height:auto}
 `;
 
 function badge(sl) {
@@ -71,6 +73,28 @@ function badge(sl) {
 }
 function hl(code) {
   return esc(code).split("\n").map(l => { const t = l.trim(); if (!t.startsWith("//")) return l; const k = t.startsWith("// BUG") ? "bug" : t.startsWith("// FIX") ? "fix" : "cm"; return `<span class="${k}">${l}</span>`; }).join("\n");
+}
+
+// Terminal: lines are strings or [text, kind]; kind = cmd | ok | err | dim.
+function term(sl) {
+  const kinds = ["cmd", "ok", "err", "dim"];
+  const body = sl.lines.map(l => { const [t, k] = Array.isArray(l) ? l : [l]; if (k && !kinds.includes(k)) throw new Error(`terminal: unknown kind "${k}"`); return `<span class="${k || ""}">${k === "cmd" ? "$ " : ""}${esc(t)}</span>`; }).join("\n");
+  return `<div class="label">${esc(sl.label)}</div><div class="term"><div class="bar"><i></i><i></i><i></i><span>${esc(sl.title || "Terminal")}</span></div><pre>${body}</pre></div>${sl.note ? `<div class="note">${esc(sl.note)}</div>` : ""}`;
+}
+// Sequence: actors [[name, color]] (2-3), messages [[from, to, text, color, dashed]].
+function seq(sl) {
+  const W = 904, n = sl.actors.length, top = 100, gap = 118, H = top + sl.messages.length * gap + 30;
+  if (n < 2 || n > 3 || sl.messages.length > 6) throw new Error("sequence: use 2-3 actors and at most 6 messages");
+  const bw = n === 2 ? 300 : 250, x = i => bw / 2 + i * (W - bw) / (n - 1);
+  const ids = [...new Set(sl.messages.map(m => m[3] || "blue"))];
+  let g = `<defs>${ids.map(c => `<marker id="a${c}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${C[c]}"/></marker>`).join("")}</defs>`;
+  sl.actors.forEach(([t, c], i) => { g += `<line x1="${x(i)}" y1="76" x2="${x(i)}" y2="${H}" stroke="#C7C7CC" stroke-width="4"/><rect x="${x(i) - bw / 2}" y="0" width="${bw}" height="76" rx="20" fill="${C[c]}"/><text x="${x(i)}" y="50" text-anchor="middle" font-size="34" font-weight="700" fill="#fff">${esc(t)}</text>`; });
+  sl.messages.forEach(([f, t, txt, c = "blue", dash], k) => {
+    if (f === t || !sl.actors[f] || !sl.actors[t]) throw new Error("sequence: from/to must be two different actor numbers");
+    const y = top + k * gap + 74, d = t > f ? 1 : -1, mid = (x(f) + x(t)) / 2;
+    g += `<text class="msg" x="${mid}" y="${y - 18}" text-anchor="middle" font-size="31" font-weight="600" fill="#1D1D1F" stroke="#fff" stroke-width="12" paint-order="stroke">${esc(txt)}</text><line x1="${x(f) + 4 * d}" y1="${y}" x2="${x(t) - 6 * d}" y2="${y}" stroke="${C[c]}" stroke-width="6"${dash ? ' stroke-dasharray="14 10"' : ""} marker-end="url(#a${c})"/>`;
+  });
+  return `<div class="label">${esc(sl.label)}</div><svg class="seq" viewBox="0 0 ${W} ${H}" font-family="Inter,sans-serif">${g}</svg>${sl.note ? `<div class="note">${esc(sl.note)}</div>` : ""}`;
 }
 
 function slide(num, sl, i, n) {
@@ -88,6 +112,8 @@ function slide(num, sl, i, n) {
     case "paths": m = `<div class="label">${esc(sl.label)}</div><div class="pth"><div class="node" style="background:${C[sl.source[2]]}">${esc(sl.source[0])}<small>${esc(sl.source[1])}</small></div><div class="lbl">↓ ${esc(sl.arrow)}</div><div class="node" style="background:${C[sl.center[2]]}">${esc(sl.center[0])}<small>${esc(sl.center[1])}</small></div><div class="fan">${sl.branches.map(([t, u, c]) => `<div class="br" style="--c:${C[c]}"><b>${esc(t)}</b><small>${esc(u)}</small></div>`).join("")}</div></div><div class="note">${esc(sl.note)}</div>`; break;
     case "toggles": m = `<div class="label">${esc(sl.label)}</div><div class="tg">${sl.items.map(([name, c, good, bad]) => `<div class="tcard"><div class="sw off" style="--c:${C[c]}"></div><div><b>${esc(name)}</b><p class="gd">✓ ${esc(good)}</p><p class="bd">✗ ${esc(bad)}</p></div></div>`).join("")}</div><div class="note">${esc(sl.note)}</div>`; break;
     case "split": m = `<div class="label">${esc(sl.label)}</div><div class="sp">${sl.cols.map(c => `<div class="col" style="--c:${C[c.color]}"><i>${esc(c.day)}</i><h3>${esc(c.head)}</h3>${c.bubbles.map(b => `<div class="bub" style="background:${C[c.bcolor]}">${esc(b)}</div>`).join("")}${c.lines.map(([t, k]) => `<p class="${k}">${k === "gd" ? "✓" : "✗"} ${esc(t)}</p>`).join("")}</div>`).join("")}</div><div class="note">${esc(sl.note)}</div>`; break;
+    case "terminal": m = term(sl); break;
+    case "sequence": m = seq(sl); break;
     case "list": m = `<div class="label">${esc(sl.label)}</div><ul>${sl.items.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`; break;
     case "card": m = `<div class="label">Decoder card</div><div class="card"><div class="big" style="font-size:66px">${esc(sl.big)}</div>${sl.chain ? `<div class="chain">${sl.chain.map(([t, c], k) => `${k ? '<span class="ar">→</span>' : ""}<span class="ch" style="background:${C[c]}">${esc(t)}</span>`).join("")}</div>` : ""}${sl.learned ? `<div class="learn"><i>What you learned</i>${sl.learned.map(([t, d]) => `<p><b>${esc(t)}:</b> ${esc(d)}</p>`).join("")}</div>` : ""}<div class="q">${esc(sl.question)}</div><div class="next">${esc(sl.next)} →</div></div>`; break;
   }
@@ -105,6 +131,8 @@ function slide(num, sl, i, n) {
     await page.setContent(html, { waitUntil: "load" });
     await page.evaluate(() => document.fonts.ready);
     await page.pdf({ path: path.join(out, `${name}.pdf`), width: "1080px", height: "1350px", printBackground: true });
+    const bad = await page.$$eval("section", ss => ss.flatMap((s, i) => { const r = s.getBoundingClientRect(), m = s.querySelector(".main"), out = []; if (m.scrollHeight > m.clientHeight + 2) out.push(`slide ${i + 1}: content too tall`); for (const e of m.querySelectorAll("*")) { const b = e.getBoundingClientRect(); if (b.width && (b.right > r.right - 40 || b.left < r.left + 40)) { out.push(`slide ${i + 1}: content too wide`); break; } } return out; }));
+    if (bad.length) console.warn("CHECK LAYOUT\n" + bad.join("\n"));
     const secs = await page.$$("section");
     for (let i = 0; i < secs.length; i++) await secs[i].screenshot({ path: path.join(out, `${name}-${i + 1}.png`) });
     console.log("rendered", name, secs.length, "slides");
