@@ -131,7 +131,7 @@ function slide(num, sl, i, n) {
     await page.setContent(html, { waitUntil: "load" });
     await page.evaluate(() => document.fonts.ready);
     await page.pdf({ path: path.join(out, `${name}.pdf`), width: "1080px", height: "1350px", printBackground: true });
-    const bad = await page.$$eval("section", ss => ss.flatMap((s, i) => { const r = s.getBoundingClientRect(), m = s.querySelector(".main"), out = []; if (m.scrollHeight > m.clientHeight + 2) out.push(`slide ${i + 1}: content too tall`); for (const e of m.querySelectorAll("*")) { const b = e.getBoundingClientRect(); if (b.width && (b.right > r.right - 40 || b.left < r.left + 40)) { out.push(`slide ${i + 1}: content too wide`); break; } } return out; }));
+    const bad = await page.$$eval("section", ss => ss.flatMap((s, i) => { const r = s.getBoundingClientRect(), m = s.querySelector(".main"), out = []; const f = s.querySelector(".foot").getBoundingClientRect(); if (m.scrollHeight > m.clientHeight + 2 || f.bottom > r.bottom - 60) out.push(`slide ${i + 1}: content too tall`); for (const e of m.querySelectorAll("*")) { const b = e.getBoundingClientRect(); if (b.width && (b.right > r.right - 40 || b.left < r.left + 40)) { out.push(`slide ${i + 1}: content too wide`); break; } } return out; }));
     if (bad.length) console.warn("CHECK LAYOUT\n" + bad.join("\n"));
     const secs = await page.$$("section");
     for (let i = 0; i < secs.length; i++) await secs[i].screenshot({ path: path.join(out, `${name}-${i + 1}.png`) });
