@@ -5,7 +5,7 @@ Produces and hosts the PDF carousels for the *Decoded* LinkedIn series. The repo
 Rules, plans, topics and results live in the claude.ai Project "LinkedIn Agent": `decoded/rules.md`, `decoded/state.md`, `decoded/archive.md`, `decoded/results.md`. If anything here differs from `rules.md`, `rules.md` wins.
 
 ## Layout
-- `posts/<YYYY-MM-DD>-<slug>/`: one folder per post, named for its posting day. Holds `research.md`, `post.md`, `deck.js`, `meta.json`, `decoded-NN.pdf` and `decoded-NN-cover.png`. Tested posts also keep their script and raw output.
+- `posts/<YYYY-MM-DD>-<slug>/`: one folder per post, named for its posting day. Holds `research.md`, `post.md`, `deck.js`, `meta.json`, `decoded-NN.pdf` and `decoded-NN-cover.png`. Posts with a test run also keep the script and raw output.
 - `reserve/<slug>/`: finished, reviewed decks without a number.
 - `weeks/`: the first two weeks, in the old format. History only.
 - `tools/render.js`: turns a `deck.js` into PNGs and a PDF.

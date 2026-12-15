@@ -11,6 +11,6 @@
  "status": "scheduled",
  "doc_title": "How LinkedIn picks",
  "buffer_post_id": "6b21612806e0514fe46320c1",
- "asset_base": "https://cdn.jsdelivr.net/gh/JACOBIAN01/decoded-content@63bbdb536f5df938a5082cc7c5498b620d09866e/posts/2026-12-16-linkedin-feed/",
+ "asset_base": "https://cdn.jsdelivr.net/gh/JACOBIAN01/decoded-content@5e10746/posts/2026-12-16-linkedin-feed/",
  "note": "Vite (slate #3) dropped: primary advisory unreadable in this run. LinkedIn blog not opened; attributed via VentureBeat and PPC Land. Shell could not reach jsDelivr; Buffer downloaded the PDF (290625 bytes, 9 pages). First create_post attempt returned Bad Gateway with nothing created; retried once and it scheduled. First comment not set (paid plan)."
 }
