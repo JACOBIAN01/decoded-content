@@ -4,12 +4,13 @@
  "due": "2026-12-18T10:00:00+05:30",
  "format": "carousel",
  "type": "miniblog",
- "slides": 8,
+ "slides": 7,
  "topic": "How much text AI generates: 15 days to match the public web, and what that counts",
  "concept": "tokens; generated vs published",
  "doc_title": "AI vs the internet",
  "status": "scheduled",
  "buffer_post_id": "6b2179b7fa8d7040bdd4eb2a",
- "asset_base": "https://cdn.jsdelivr.net/gh/JACOBIAN01/decoded-content@c3266f8148cdf54390640a443084e45af0e58117/posts/2026-12-18-ai-writes-internet/",
- "review": "Separate reviewer, two rounds. Round 1 blocked on caption claims and undefined terms. Round 2 passed all but the slide 2 word count; that fix and a slide 6 heading change were made after it and checked by the builder."
+ "asset_base": "https://cdn.jsdelivr.net/gh/JACOBIAN01/decoded-content@708bf932f91d75e066189d93b21c1fdfeccaf511/posts/2026-12-18-ai-writes-internet/",
+ "review": "Rebuilt 16 Dec in the journal style. A separate reviewer blocked Figure 4 and one caption line (hidden notes aren't stated by SID). Both replaced with the reviewer's wording, adjusted to SID's own page, and checked by the builder.",
+ "theme": "journal"
 }
