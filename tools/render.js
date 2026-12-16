@@ -1,4 +1,4 @@
-// Renders decks to PDF + slide PNGs. Usage: node render.js <outDir> <path/to/deck.js>
+// Renders decks to PDF + slide PNGs. Usage: node render.js <outDir> <path/to/deck.js> [theme]
 const { chromium } = require("playwright");
 const fs = require("fs"), path = require("path");
 const decks = require(path.resolve(process.argv[3] || "./deck.js"));
@@ -6,7 +6,11 @@ const out = process.argv[2] || "out";
 fs.mkdirSync(out, { recursive: true });
 
 const esc = (s = "") => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const C = { blue: "#0057D9", purple: "#6A3FC6", green: "#1F7A3A", red: "#C2331B", orange: "#C75B00" };
+// Theme: the third argument, or "theme" in the deck, or classic. One theme per run. See themes.js.
+const themes = require("./themes.js"), figure = require("./figures.js");
+const theme = process.argv[4] || Object.values(decks)[0].theme || "classic";
+if (!themes[theme]) throw new Error(`unknown theme "${theme}"; use ${Object.keys(themes).join(", ")}`);
+const C = themes[theme].colors;
 
 const css = `
 *{box-sizing:border-box;margin:0;padding:0}
@@ -67,10 +71,11 @@ li:before{content:"✓";position:absolute;left:0;color:${C.green};font-weight:80
 .read h2{font-family:'Inter Display',Inter;font-size:68px;line-height:1.08;font-weight:700;letter-spacing:-.02em;margin-bottom:40px}.read p{font-size:40px;line-height:1.42;margin-bottom:28px;max-width:900px}.read p:last-child{margin-bottom:0}.read p b{color:#0057D9}
 .toks{display:flex;flex-wrap:wrap;gap:10px}.toks span{font-size:38px;font-weight:700;padding:14px 16px;border-radius:16px;white-space:pre;background:var(--c);color:#fff}
 .bars{display:flex;flex-direction:column;gap:34px}.bars .r b{display:flex;justify-content:space-between;gap:24px;font-size:36px;font-weight:600;margin-bottom:12px}.bars .r b i{font-style:normal;font-weight:800;white-space:nowrap;color:var(--c)}.bars .t{height:44px;border-radius:14px;background:#F0F0F3}.bars .f{height:44px;border-radius:14px;background:var(--c)}
-`;
+.tab{width:100%;border-collapse:collapse;font-size:38px}.tab td{padding:22px 0;border-bottom:2px solid #D5D9DF}.tab td:last-child{text-align:right;font-weight:700;white-space:nowrap}.ask{font-size:42px;line-height:1.35;font-weight:600}.byline{font-size:32px}.fig{display:block;height:auto;font-family:inherit}figcaption{font-size:30px;line-height:1.35;margin-top:24px}
+` + themes[theme].css();
 
 function badge(sl) {
-  if (!sl.badge) return "";
+  if (!sl.badge) return sl.src ? `<div class="src">${esc(sl.src)}</div>` : "";
   const cls = sl.badge === "Documented" ? "Documented" : "Our";
   return `<div><span class="badge ${cls}">${sl.badge}</span>${sl.src ? `<div class="src">${esc(sl.src)}</div>` : ""}</div>`;
 }
@@ -104,7 +109,7 @@ function seq(sl) {
 function read(sl) {
   const para = t => `<p>${esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</p>`, pal = ["blue", "purple", "green", "orange"];
   const toks = sl.tokens ? `<div class="toks">${sl.tokens.map((t, i) => `<span style="--c:${C[pal[i % 4]]}">${esc(t)}</span>`).join("")}</div>` : "";
-  return `${sl.label ? `<div class="label">${esc(sl.label)}</div>` : ""}<div class="read"><h2>${esc(sl.head)}</h2>${sl.paras.map(para).join("")}</div>${toks}${sl.note ? `<div class="note">${esc(sl.note)}</div>` : ""}`;
+  return `${sl.label ? `<div class="label">${esc(sl.label)}</div>` : ""}<div class="read"><h2>${esc(sl.head)}</h2>${sl.paras.map(para).join("")}</div>${toks}${sl.fig ? figure(sl.fig) : ""}${sl.table ? `<table class="tab">${sl.table.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</table>` : ""}${sl.after ? `<div class="read">${sl.after.map(para).join("")}</div>` : ""}${sl.ask ? `<div class="ask">${esc(sl.ask)}</div>` : ""}${sl.note ? `<div class="note">${esc(sl.note)}</div>` : ""}`;
 }
 // Bars: items [[name, value, shown text, color]], drawn to scale from zero.
 function bars(sl) {
@@ -115,7 +120,7 @@ function bars(sl) {
 function slide(num, sl, i, n) {
   let m = "";
   switch (sl.type) {
-    case "hook": m = `${sl.pill ? `<div class="pill">${esc(sl.pill)}</div>` : ""}${sl.kicker ? `<div class="kicker">${esc(sl.kicker)}</div>` : ""}<div class="title">${esc(sl.title)}</div><div class="sub">${esc(sl.sub)}</div><div class="swipe">${esc(sl.swipe || "Swipe →")}</div>`; break;
+    case "hook": m = `${sl.pill ? `<div class="pill">${esc(sl.pill)}</div>` : ""}${sl.kicker ? `<div class="kicker">${esc(sl.kicker)}</div>` : ""}<div class="title">${esc(sl.title)}</div><div class="sub">${esc(sl.sub)}</div>${sl.fig ? figure(sl.fig) : ""}${sl.byline ? `<div class="byline">${esc(sl.byline)}</div>` : `<div class="swipe">${esc(sl.swipe || "Swipe →")}</div>`}`; break;
     case "big": m = `<div class="label">${esc(sl.label)}</div><div class="big">${esc(sl.big)}</div><div class="body">${esc(sl.body)}</div>${sl.chips ? `<div class="chips">${sl.chips.map(([t, c]) => `<span class="ch" style="background:${C[c]}">${esc(t)}</span>`).join("")}</div>` : ""}`; break;
     case "timeline": m = `<div class="label">${esc(sl.label)}</div><div class="tl">${sl.items.map(([d, t, c]) => `<div${c ? ` style="--c:${C[c]}"` : ""}><i>${esc(d)}</i><span>${esc(t)}</span></div>`).join("")}</div>`; break;
     case "worker": m = `<div class="label">${esc(sl.label)}</div><div class="big">${esc(sl.big)}</div>
@@ -134,7 +139,7 @@ function slide(num, sl, i, n) {
     case "list": m = `<div class="label">${esc(sl.label)}</div><ul>${sl.items.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`; break;
     case "card": m = `<div class="label">${esc(sl.label || "Decoder card")}</div><div class="card"><div class="big" style="font-size:66px">${esc(sl.big)}</div>${sl.chain ? `<div class="chain">${sl.chain.map(([t, c], k) => `${k ? '<span class="ar">→</span>' : ""}<span class="ch" style="background:${C[c]}">${esc(t)}</span>`).join("")}</div>` : ""}${sl.learned ? `<div class="learn"><i>What you learned</i>${sl.learned.map(([t, d]) => `<p><b>${esc(t)}:</b> ${esc(d)}</p>`).join("")}</div>` : ""}<div class="q">${esc(sl.question)}</div><div class="next">${esc(sl.next)} →</div></div>`; break;
   }
-  return `<section class="s${i === 0 ? " cover" : ""}${sl.tight ? " tight" : ""}"><div class="top"><span><b>Decoded</b> #${num}</span><span>${i + 1} / ${n}</span></div>
+  return `<section class="s${i === 0 ? " cover" : ""}${i === n - 1 ? " last" : ""}${sl.tight ? " tight" : ""}"><div class="top"><span><b>Decoded</b> #${num}</span><span>${i + 1} / ${n}</span></div>
   <div class="main">${m}</div>
   <div class="foot"><span>Subhadeep Ghorai</span>${badge(sl)}</div></section>`;
 }

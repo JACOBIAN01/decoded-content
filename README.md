@@ -17,7 +17,27 @@ NODE_PATH=$(npm root -g) node tools/render.js <outDir> <path/to/deck.js>
 ```
 The renderer prints `CHECK LAYOUT` when content is too tall or too wide. Fix those slides, then look at every PNG: it can't catch everything.
 
-## Slide types
+## Style
+Every post since #20 uses the **journal** theme: a formal article in one color (navy), one numbered figure a page. Put `theme: "journal"` in the deck. Copy `posts/2026-12-18-ai-writes-internet/deck.js`. The default theme, `classic`, exists only so that old decks still render.
+
+| Slide | Fields |
+|---|---|
+| `hook` (cover) | title, sub, fig, byline |
+| `read` (every other page) | head, paras, fig, table, after, ask, src |
+
+Figures (`fig: { kind, ..., cap }`, drawn by `tools/figures.js`):
+
+| Kind | Fields | Shows |
+|---|---|---|
+| `steps` | boxes `[[title, detail]]`, links `[text]`, solid (index of the filled box) | A process or a sum, up to 3 boxes |
+| `pieces` | input, inputNote, process, parts, partsNote | One thing split into parts |
+| `segments` | n, total, part `[lines]`, ends `[left, right]`, height | A whole cut into equal parts, to scale |
+| `tree` | root, rootNote, branches `[[title, [lines]]]` | Categories, 2 branches (3 if the words are short) |
+| `scale` | max, step, unit, points `[[value, shown, label]]` | Values on a number line from zero |
+
+Text inside figures doesn't wrap: pass an array of lines, then check the PNG. A new kind may be added if a story needs one; keep it to the same navy, tint, line weight and type sizes.
+
+## Old slide types (classic theme only)
 | Type | Fields | Note |
 |---|---|---|
 | `hook` | pill, kicker, title, sub | Slide 1. Header is hidden; top 200 px stays empty |

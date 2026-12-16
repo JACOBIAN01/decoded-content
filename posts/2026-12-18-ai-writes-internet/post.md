@@ -8,9 +8,9 @@
 ## Caption
 AI writes a whole internet every 15 days. So where is all that text?
 
-The number comes from a SID Research estimate published on 14 November 2026. It counts the text AI models generate, not what people publish. That can include working notes you never see.
+The number comes from a SID Research estimate published on 14 November 2026. It counts the text AI models generate, not what people publish. SID infers that most of it isn't landing on the public web.
 
-This carousel explains the sum, what a token is, and why the same study can also give 62 days.
+Six figures explain the sum, what a token is, and why the same study can also give 62 days.
 
 How much of what AI writes for you do you actually keep?
 
