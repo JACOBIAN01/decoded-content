@@ -8,6 +8,8 @@ const text = (x, y, t, { size = 34, w = 400, fill = INK, a = "middle", lh = 1.25
 const rect = (x, y, w, h, fill = "#fff", sw = 3, dash = "") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${LINE}" stroke-width="${sw}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
 const line = (x1, y1, x2, y2, sw = 3, c = LINE) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${sw}"/>`;
 const arrow = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${LINE}" stroke-width="3" marker-end="url(#ah)"/>`;
+// halo: page-coloured outline behind text so dashed guide lines never cut through letters
+const halo = t => t.replace(/<text /g, '<text stroke="#FAFBFC" stroke-width="12" stroke-linejoin="round" paint-order="stroke" ');
 const svg = (h, g) => `<svg class="fig" viewBox="0 0 ${W} ${h}" width="100%"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${LINE}"/></marker></defs>${g}</svg>`;
 
 const kinds = {
@@ -34,11 +36,11 @@ const kinds = {
     g += line(mids[0], 366, mids[n - 1], 366) + mids.map(m => arrow(m, 366, m, y - 2)).join("") + text(W / 2, y + 138, partsNote, { size: 31, fill: NAVY });
     return svg(y + 152, g);
   },
-  // segments: one bar cut into n equal parts; the first is filled
-  segments({ n, total, part, ends, height = 130 }) {
+  // segments: one bar cut into n equal parts; the first `filled` (default 1) are filled
+  segments({ n, total, part, ends, height = 130, filled = 1 }) {
     const w = (W - 4) / n, y = total ? 84 : 2; let g = "";
     if (total) g += text(W / 2, 34, total, { size: 36, w: 600 }) + line(2, 62, W - 2, 62) + line(2, 50, 2, 74) + line(W - 2, 50, W - 2, 74);
-    for (let i = 0; i < n; i++) g += rect(2 + i * w, y, w, height, i ? TINT : NAVY) + (w > 44 ? text(2 + i * w + w / 2, y + height / 2 + 11, i + 1, { size: 30, w: 600, fill: i ? INK : "#fff" }) : "");
+    for (let i = 0; i < n; i++) g += rect(2 + i * w, y, w, height, i >= filled ? TINT : NAVY) + (w > 44 ? text(2 + i * w + w / 2, y + height / 2 + 11, i + 1, { size: 30, w: 600, fill: i >= filled ? INK : "#fff" }) : "");
     let b = y + height;
     if (part) { g += line(2 + w / 2, b, 2 + w / 2, b + 44) + line(2 + w / 2, b + 44, 90, b + 44) + text(104, b + 55, part, { size: 34, a: "start" }); b += 20 + 43 * arr(part).length + 14; }
     if (ends) { g += text(2, b + 42, ends[0], { size: 30, a: "start" }) + text(W - 2, b + 42, ends[1], { size: 30, a: "end" }); b += 54; }
@@ -53,12 +55,12 @@ const kinds = {
     branches.forEach(([t, ls], i) => { const x = 2 + i * (w + gap); g += arrow(mids[i], 170, mids[i], y - 2) + rect(x, y, w, h, i ? "#fff" : TINT) + text(x + 28, y + 54, t, { size: 36, w: 600, a: "start" }) + text(x + 28, y + 108, ls, { size: 32, a: "start", lh: 1.42 }); });
     return svg(y + h + 2, g);
   },
-  // scale: labelled points [[value, shown, label lines]] on a number line from zero
+  // scale: labelled points [[value, shown, label lines, side?]] on a number line from zero; side "left"/"right" puts the label on that side of the dot
   scale({ max, step, unit, points }) {
     const x = v => 20 + v / max * (W - 40), rowH = 112, base = points.length * rowH + 20; let g = "";
-    points.forEach(([v, s, l], i) => {
-      const y = 46 + i * rowH, right = x(v) > W * 0.6, tx = right ? x(v) - 26 : x(v) + 26, a = right ? "end" : "start";
-      g += `<line x1="${x(v)}" y1="${y + 8}" x2="${x(v)}" y2="${base}" stroke="${MID}" stroke-width="2" stroke-dasharray="6 7"/><circle cx="${x(v)}" cy="${y}" r="13" fill="${i ? "#fff" : NAVY}" stroke="${NAVY}" stroke-width="4"/>` + text(tx, y + 4, s, { size: 38, w: 700, a, fill: NAVY }) + text(tx, y + 44, l, { size: 32, a });
+    points.forEach(([v, s, l, side], i) => {
+      const y = 46 + i * rowH, right = side ? side === "left" : x(v) > W * 0.6, tx = right ? x(v) - 26 : x(v) + 26, a = right ? "end" : "start";
+      g += `<line x1="${x(v)}" y1="${y + 8}" x2="${x(v)}" y2="${base}" stroke="${MID}" stroke-width="2" stroke-dasharray="6 7"/><circle cx="${x(v)}" cy="${y}" r="13" fill="${i ? "#fff" : NAVY}" stroke="${NAVY}" stroke-width="4"/>` + halo(text(tx, y + 4, s, { size: 38, w: 700, a, fill: NAVY }) + text(tx, y + 44, l, { size: 32, a }));
     });
     g += line(20, base, W - 20, base);
     for (let v = 0; v <= max; v += step) g += line(x(v), base, x(v), base + 14) + text(x(v), base + 50, v, { size: 30 });

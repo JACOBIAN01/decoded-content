@@ -1,0 +1,14 @@
+{
+ "number": null,
+ "slot": "reserve",
+ "format": "carousel",
+ "type": "miniblog",
+ "slides": 7,
+ "topic": "What an AI agent should be allowed to do: read versus act, and where approval should live",
+ "concept": "permission scopes; approval the agent cannot reach",
+ "doc_title": "Agent spending caps",
+ "status": "built, NOT cleared: third review blocked item 1 (claim-table rows, now added); the two-re-review limit was reached, so it needs a fresh review before any use",
+ "buffer_post_id": null,
+ "theme": "journal",
+ "review": "Round 1: BLOCK 1,3,4,7. Round 2: BLOCK 1,3,5,7. Round 3: only item 1 (claim-table rows, USDC wording); items 2-7 PASS. Fixed after round 3 and not re-reviewed."
+}
