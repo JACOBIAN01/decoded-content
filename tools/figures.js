@@ -33,8 +33,8 @@ const kinds = {
     g += line(W / 2, 320, W / 2, 366);
     const mids = [];
     parts.forEach(p => { const w = avail * (Math.max(p.length, 2) + 2) / total; mids.push(x + w / 2); g += rect(x, y, w, 92, TINT) + text(x + w / 2, y + 58, p, { size: 36, w: 600 }); x += w + gap; });
-    g += line(mids[0], 366, mids[n - 1], 366) + mids.map(m => arrow(m, 366, m, y - 2)).join("") + text(W / 2, y + 138, partsNote, { size: 31, fill: NAVY });
-    return svg(y + 152, g);
+    g += line(mids[0], 366, mids[n - 1], 366) + mids.map(m => arrow(m, 366, m, y - 2)).join("") + (partsNote ? text(W / 2, y + 138, partsNote, { size: 31, fill: NAVY }) : "");
+    return svg(partsNote ? y + 152 : y + 100, g);
   },
   // segments: one bar cut into n equal parts; the first `filled` (default 1) are filled
   segments({ n, total, part, ends, height = 130, filled = 1 }) {
@@ -57,7 +57,7 @@ const kinds = {
   },
   // scale: labelled points [[value, shown, label lines, side?]] on a number line from zero; side "left"/"right" puts the label on that side of the dot
   scale({ max, step, unit, points }) {
-    const x = v => 20 + v / max * (W - 40), rowH = 112, base = points.length * rowH + 20; let g = "";
+    const x = v => 20 + v / max * (W - 40), rowH = Math.max(...points.map(p => arr(p[2]).length)) > 1 ? 144 : 112, base = points.length * rowH + 20; let g = "";
     points.forEach(([v, s, l, side], i) => {
       const y = 46 + i * rowH, right = side ? side === "left" : x(v) > W * 0.6, tx = right ? x(v) - 26 : x(v) + 26, a = right ? "end" : "start";
       g += `<line x1="${x(v)}" y1="${y + 8}" x2="${x(v)}" y2="${base}" stroke="${MID}" stroke-width="2" stroke-dasharray="6 7"/><circle cx="${x(v)}" cy="${y}" r="13" fill="${i ? "#fff" : NAVY}" stroke="${NAVY}" stroke-width="4"/>` + halo(text(tx, y + 4, s, { size: 38, w: 700, a, fill: NAVY }) + text(tx, y + 44, l, { size: 32, a }));

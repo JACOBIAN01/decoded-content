@@ -1,0 +1,16 @@
+{
+ "number": "21",
+ "slot": "Wed",
+ "due": "2026-12-23T10:00:00+05:30",
+ "format": "carousel",
+ "type": "miniblog",
+ "slides": 7,
+ "topic": "Safari 27.3 adds Global Privacy Control; one study of 998 sites: 39% of covered sites claiming to honour it showed no drop in targeting cookies",
+ "concept": "opt-out signal (GPC); a setting is a request",
+ "topic_type": "product change plus study (privacy)",
+ "doc_title": "Safari opt-out",
+ "status": "built",
+ "buffer_post_id": null,
+ "theme": "journal",
+ "review": "Separate agent, three rounds (BLOCK, BLOCK, PASS on 21 Dec). Fixed: terms defined at first use, Figure 4 relabelled as our illustration, 51% finding dropped, source lines and claim table completed."
+}
