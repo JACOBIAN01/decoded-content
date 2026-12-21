@@ -9,8 +9,10 @@
  "concept": "opt-out signal (GPC); a setting is a request",
  "topic_type": "product change plus study (privacy)",
  "doc_title": "Safari opt-out",
- "status": "built",
- "buffer_post_id": null,
+ "status": "scheduled",
+ "buffer_post_id": "6b294acfda5a9224897715c2",
  "theme": "journal",
- "review": "Separate agent, three rounds (BLOCK, BLOCK, PASS on 21 Dec). Fixed: terms defined at first use, Figure 4 relabelled as our illustration, 51% finding dropped, source lines and claim table completed."
+ "review": "Separate agent, three rounds (BLOCK, BLOCK, PASS on 21 Dec). Fixed: terms defined at first use, Figure 4 relabelled as our illustration, 51% finding dropped, source lines and claim table completed.",
+ "asset_base": "https://cdn.jsdelivr.net/gh/JACOBIAN01/decoded-content@0b7c04655a7172bc4060360ac1a47ac1982e6405/posts/2026-12-23-safari-privacy-signal/",
+ "note": "Apple primary read from a stored copy (retrieved 17 Dec). Study numbers via TechRepublic and All About Cookies; UCSC release and paper not opened. First comment not set (plan)."
 }
