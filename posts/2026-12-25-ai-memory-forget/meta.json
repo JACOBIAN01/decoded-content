@@ -9,8 +9,10 @@
  "concept": "an assistant's confirmation versus what it does later",
  "topic_type": "research study (AI memory)",
  "doc_title": "Chatbot memory",
- "status": "reviewed",
- "buffer_post_id": null,
+ "status": "scheduled",
+ "buffer_post_id": "6b2bed0b0040109f6abee892",
  "theme": "journal",
- "review": "Separate agent, two rounds (BLOCK on 'read most of it', undefined terms, slide 7 word count, Figure 5 and a tint, slide 3 sentence count; PASS on all 7 items in round 2, 23 Dec). Fixed in text and labels."
+ "review": "Separate agent, two rounds (BLOCK on 'read most of it', undefined terms, slide 7 word count, Figure 5 and a tint, slide 3 sentence count; PASS on all 7 items in round 2, 23 Dec). Fixed in text and labels.",
+ "asset_base": "https://cdn.jsdelivr.net/gh/JACOBIAN01/decoded-content@6841727ef3a01ac7b141ce017a7f6ca23157bf18/posts/2026-12-25-ai-memory-forget/",
+ "note": "Primary arXiv 2612.16892 read from a stored copy (about 80k of 173k characters verbatim). Per-chatbot numbers and the definition of controlled cases not seen. First comment not set (plan)."
 }
