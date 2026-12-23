@@ -47,12 +47,12 @@ const kinds = {
     return svg(b + 4, g);
   },
   // tree: a root split into branches [[title, [lines], dashed]]
-  tree({ root, rootNote, branches }) {
+  tree({ root, rootNote, branches, flat }) {
     const n = branches.length, gap = 32, w = (W - 4 - gap * (n - 1)) / n, rows = Math.max(...branches.map(b => b[1].length)), h = 92 + rows * 46 + 20, y = 220;
     let g = rect(2, 2, W - 4, 124, NAVY) + text(W / 2, 54, root, { size: 40, w: 600, fill: "#fff" }) + text(W / 2, 98, rootNote, { size: 31, fill: "#fff" }) + line(W / 2, 126, W / 2, 170);
     const mids = branches.map((_, i) => 2 + i * (w + gap) + w / 2);
     g += line(mids[0], 170, mids[n - 1], 170);
-    branches.forEach(([t, ls], i) => { const x = 2 + i * (w + gap); g += arrow(mids[i], 170, mids[i], y - 2) + rect(x, y, w, h, i ? "#fff" : TINT) + text(x + 28, y + 54, t, { size: 36, w: 600, a: "start" }) + text(x + 28, y + 108, ls, { size: 32, a: "start", lh: 1.42 }); });
+    branches.forEach(([t, ls], i) => { const x = 2 + i * (w + gap); g += arrow(mids[i], 170, mids[i], y - 2) + rect(x, y, w, h, i || flat ? "#fff" : TINT) + text(x + 28, y + 54, t, { size: 36, w: 600, a: "start" }) + text(x + 28, y + 108, ls, { size: 32, a: "start", lh: 1.42 }); });
     return svg(y + h + 2, g);
   },
   // scale: labelled points [[value, shown, label lines, side?]] on a number line from zero; side "left"/"right" puts the label on that side of the dot

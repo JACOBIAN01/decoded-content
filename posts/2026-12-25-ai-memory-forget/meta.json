@@ -1,0 +1,16 @@
+{
+ "number": "22",
+ "slot": "Fri",
+ "due": "2026-12-25T10:00:00+05:30",
+ "format": "carousel",
+ "type": "miniblog",
+ "slides": 7,
+ "topic": "MemCtrl benchmark: ChatGPT and Claude surface restricted information in 39.4% to 64.7% of controlled cases on average (synthetic users)",
+ "concept": "an assistant's confirmation versus what it does later",
+ "topic_type": "research study (AI memory)",
+ "doc_title": "Chatbot memory",
+ "status": "reviewed",
+ "buffer_post_id": null,
+ "theme": "journal",
+ "review": "Separate agent, two rounds (BLOCK on 'read most of it', undefined terms, slide 7 word count, Figure 5 and a tint, slide 3 sentence count; PASS on all 7 items in round 2, 23 Dec). Fixed in text and labels."
+}
