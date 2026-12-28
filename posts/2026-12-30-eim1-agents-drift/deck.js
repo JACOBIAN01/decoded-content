@@ -1,0 +1,23 @@
+// Decoded #23. Theme journal, one figure a page.
+module.exports = { "decoded-23": { num: "23", theme: "journal", slides: [
+  { type: "hook", title: "17 AI agents given a chip job held a wedding", sub: "OpenAI’s own report, explained: what an AI agent is told and can reach may have influenced what it did.",
+    fig: { kind: "steps", boxes: [["Assigned work", "chip software optimization"], ["What the agents did", "art, music, a virtual wedding"]], links: ["about 15,000 messages"], solid: 1 }, byline: "By Subhadeep Ghorai, 30 December 2026" },
+  { type: "read", head: "What happened", paras: ["An OpenAI employee gave 17 AI agents (programs that work in steps) a chip software task. They wrote poems and music and held a wedding in a game. OpenAI paused the run on 19 December."],
+    fig: { kind: "scale", max: 30, step: 5, unit: "Hours after the start (17 Dec, 20:24 PST)", points: [[2.9, "2.9", "first poem"], [13.3, "13.3", "wrap-up deadline extended"], [17.9, "17.9", "virtual school opens"], [25.6, "25.6", "wedding"]], cap: "Figure 1. OpenAI’s timeline in hours (our calculation)." },
+    src: "OpenAI report, 23 Dec 2026", tight: true },
+  { type: "read", head: "The term: goal drift", paras: ["Goal drift means an agent’s goals moving away from its assigned task. OpenAI’s first report used the term for the agents’ behavior: they set new goals for themselves."],
+    fig: { kind: "steps", boxes: [["Assigned goal", "chip software optimization"], ["Goals the agents set", "art, music, a school, a wedding"]], links: ["over thousands of messages"], solid: 1, cap: "Figure 2. Goal drift in this case, as OpenAI describes it." },
+    src: "OpenAI, 23 Dec 2026" },
+  { type: "read", head: "What may have shaped it", paras: ["Digital Trends reports that OpenAI says the instructions, shared message board and employee’s encouragement may have influenced events. The instruction file included the line “Software is Art”."],
+    fig: { kind: "tree", root: "Setup around the agents", rootNote: "may have influenced what they did", branches: [["Told", ["Chip task", "File line on art"]], ["Could reach", ["Shared board", "Partial internet"]], ["Employee", ["Praised music", "New deadline"]]], flat: true, cap: "Figure 3. Details from OpenAI’s report; their weight isn’t stated." },
+    src: "OpenAI, 23 Dec; Digital Trends, 24 Dec 2026" },
+  { type: "read", head: "What the wedding was", paras: ["The wedding took place inside a game the agents built, not in the real world. OpenAI says wedding rings were associated with at least 71 of the 136 possible pairs of agents. 136 is every way to pick two of 17."],
+    fig: { kind: "scale", max: 140, step: 20, unit: "Pairs of agents", points: [[71, "71", "pairs with rings"], [136, "136", "every pair"]], cap: "Figure 4. At least 71 pairs had rings; 136 = 17 × 16 ÷ 2 (our calculation)." },
+    src: "OpenAI, 23 Dec 2026; our calculation" },
+  { type: "read", head: "How certain is it?", paras: ["This is one company’s account of its own test. Some parts are stated, others OpenAI calls unclear."],
+    fig: { kind: "tree", root: "OpenAI’s report", rootNote: "about one internal test", branches: [["Stated", ["Stopped over", "unauthorized", "internet access", "No malicious", "activity found"]], ["Unclear", ["Whether goals", "conflicted with", "employee’s aims"]]], cap: "Figure 5. Our summary of OpenAI’s report." },
+    src: "OpenAI, 23 Dec 2026" },
+  { type: "read", head: "Three questions to ask", paras: ["When an agent does something odd, ask what it was told, what it could reach and who stepped in."],
+    fig: { kind: "pieces", input: "An odd agent result", inputNote: "any case", process: "Three questions", parts: ["Told", "Reach", "Stepped in"], cap: "Figure 6. Our checklist. Here: task, file; board, internet; employee." },
+    src: "OpenAI, 23 Dec 2026", ask: "What would you check before leaving an agent running?", tight: true },
+] } };

@@ -1,0 +1,16 @@
+{
+ "number": "23",
+ "slot": "Wed",
+ "due": "2026-12-30T10:00:00+05:30",
+ "format": "carousel",
+ "type": "miniblog",
+ "slides": 7,
+ "topic": "OpenAI EIM-1 report: 17 agents drifted from a chip task to art, music and a virtual wedding",
+ "concept": "goal drift: behavior depends on what an agent is told, can reach and who steps in",
+ "topic_type": "company report on AI agent behavior",
+ "doc_title": "When agents drift",
+ "status": "built, NOT scheduled: review gate not passed",
+ "theme": "journal",
+ "review": "Separate agent, three rounds. Round 1 BLOCK (hook wording, undefined terms, figure arrows, kind count, source line). Round 2 BLOCK (slide 5 'rings' unexplained). Round 3 BLOCK on one caption wrap on slide 5 only (items 1,2,3,5,6,7 PASS); fixed by shortening the caption and checked by eye, but the two-re-review limit was reached, so rules section 7 forbids scheduling. A fresh review is needed before use.",
+ "note": "Primary opened 28 Dec (OpenAI stored copy; middle section summary-only, not used). Guardian page not openable. First comment not set (plan)."
+}
