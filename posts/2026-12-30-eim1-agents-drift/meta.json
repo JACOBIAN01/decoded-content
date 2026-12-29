@@ -9,8 +9,9 @@
  "concept": "goal drift: behavior depends on what an agent is told, can reach and who steps in",
  "topic_type": "company report on AI agent behavior",
  "doc_title": "When agents drift",
- "status": "built, NOT scheduled: review gate not passed",
+ "status": "scheduled",
  "theme": "journal",
- "review": "Separate agent, three rounds. Round 1 BLOCK (hook wording, undefined terms, figure arrows, kind count, source line). Round 2 BLOCK (slide 5 'rings' unexplained). Round 3 BLOCK on one caption wrap on slide 5 only (items 1,2,3,5,6,7 PASS); fixed by shortening the caption and checked by eye, but the two-re-review limit was reached, so rules section 7 forbids scheduling. A fresh review is needed before use.",
- "note": "Primary opened 28 Dec (OpenAI stored copy; middle section summary-only, not used). Guardian page not openable. First comment not set (plan)."
+ "review": "Separate agent, three rounds. Round 1 BLOCK (hook wording, undefined terms, figure arrows, kind count, source line). Round 2 BLOCK (slide 5 'rings' unexplained). Round 3 BLOCK on one caption wrap on slide 5 only (items 1,2,3,5,6,7 PASS); fixed by shortening the caption and checked by eye, but the two-re-review limit was reached, so rules section 7 forbids scheduling. A fresh review is needed before use. Tue 29 Dec fresh review by a separate agent (PNGs, post.md, research.md, rules): OVERALL PASS on all 7 items; non-blocking notes only (tree arrowheads, 'New deadline' label, 'associated with' wording).",
+ "note": "Primary opened 28 Dec (OpenAI stored copy; middle section summary-only, not used). Guardian page not openable. First comment not set (plan). Scheduled 29 Dec; PDF pinned at commit 886481e.",
+ "buffer_post_id": "6b33d4d2131484acae0818b9"
 }
